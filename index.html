@@ -1,0 +1,419 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkbase - DP Data Processing</title>
+  <meta name="description" content="Validate Crosstab data quality from Excel automatically.">
+  <link rel="icon" type="image/svg+xml" href="dp-favicon.svg">
+  <link rel="canonical" href="https://checkbase.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DP Checkbase">
+  <meta property="og:url" content="https://checkbase.vercel.app/">
+  <meta property="og:title" content="Checkbase — DP Data Processing">
+  <meta property="og:description" content="ตรวจสอบคุณภาพข้อมูล Crosstab จากไฟล์ Excel อัตโนมัติ">
+  <meta property="og:image" content="https://checkbase.vercel.app/dp-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Checkbase — DP Data Processing">
+  <meta name="twitter:description" content="ตรวจสอบคุณภาพข้อมูล Crosstab จากไฟล์ Excel อัตโนมัติ">
+  <meta name="twitter:image" content="https://checkbase.vercel.app/dp-og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="splash" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">DP</div>
+      <div class="splash-sub">Data Processing</div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">DP</div>
+        <span class="brand-text">Checkbase</span>
+        <button id="btn-toggle-sidebar" class="btn-sidebar-toggle" title="Toggle Sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="#" class="nav-item" data-page="check-table">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">ตรวจ Table</span>
+        </a>
+        <a href="#" class="nav-item" data-page="base100">
+          <span class="nav-icon">💯</span>
+          <span class="nav-label">เช็ค Base 100%</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div id="page-home" class="page active">
+        <div class="page-inner">
+          <div class="page-header">
+            <h1 class="page-title">🏠 Home</h1>
+            <p class="page-desc">แนะนำระบบตรวจสอบข้อมูลของ DP</p>
+          </div>
+
+          <section class="landing-hero">
+            <div class="landing-hero-content">
+              <div class="landing-badge">DP Data Processing Suite</div>
+              <h2 class="landing-title">
+                DP Checkbase
+                <span>ระบบตรวจ Crosstab ที่แม่นยำ รวดเร็ว และพร้อมใช้งานจริง</span>
+              </h2>
+              <p class="landing-sub">
+                โปรแกรมช่วยตรวจคุณภาพตาราง Crosstab อัตโนมัติด้วยกฎที่ชัดเจน
+                ลดงานเช็คมือ ลดจุดพลาด และทำรายงานสรุปได้ทันทีในรูปแบบที่ทีมใช้งานต่อได้จริง
+              </p>
+              <div class="landing-actions">
+                <a class="btn btn-primary btn-lg js-go-page" href="#" data-go-page="check-table">
+                  เริ่มตรวจ Table
+                </a>
+                <a class="btn btn-base100-cta btn-lg js-go-page" href="#" data-go-page="base100">
+                  เริ่มเช็ค Base 100%
+                </a>
+              </div>
+              <div class="landing-metrics">
+                <div class="metric-card">
+                  <div class="metric-num">6</div>
+                  <div class="metric-label">กฎตรวจหลัก</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-num">TOTAL</div>
+                  <div class="metric-label">ตรรกะตรวจแบบ Total-first</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-num">Excel</div>
+                  <div class="metric-label">ส่งออกรายงานได้ทันที</div>
+                </div>
+              </div>
+            </div>
+            <div class="landing-hero-visual">
+              <div class="dp-logo-card">
+                <div class="dp-logo">DP</div>
+                <div class="dp-logo-sub">Checkbase</div>
+                <div class="dp-logo-tag">Data Processing</div>
+              </div>
+              <div class="landing-feature-grid">
+                <div class="feature-tile">
+                  <div class="feature-title">ตรวจแบบมีโครงสร้าง</div>
+                  <div class="feature-desc">ตรวจทีละกฎ พร้อมรายละเอียดที่อ่านเข้าใจง่ายและตรวจย้อนหลังได้</div>
+                </div>
+                <div class="feature-tile">
+                  <div class="feature-title">หา Error ได้เร็ว</div>
+                  <div class="feature-desc">ชี้จุดไม่สอดคล้อง, ค่าว่าง และความผิดปกติของ Net/Subgroup ได้ทันที</div>
+                </div>
+                <div class="feature-tile">
+                  <div class="feature-title">รายงานพร้อมใช้งาน</div>
+                  <div class="feature-desc">ผลบนหน้าจอและไฟล์ Export ใช้ข้อความรูปแบบเดียวกันเพื่อทำงานต่อได้เลย</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="home-rules">
+            <div class="home-rules-head">
+              <h3>กฎการตรวจสอบทั้งหมด (R1-R6)</h3>
+              <p>ดูได้ทันทีว่าโปรแกรมเช็คอะไรบ้าง และผลลัพธ์ออกมาในรูปแบบไหน</p>
+            </div>
+            <div class="rules-grid">
+              <article class="rule-showcase-card">
+                <div class="rule-badge">R1</div>
+                <h4>ตรวจ Base Total</h4>
+                <p>เช็คความสอดคล้องของผลรวมในคอลัมน์ TOTAL ตามโครงสร้างข้อมูลจริง (รองรับเคส Net/Grandnet และรายการนอก Net) โดยเคส Label หายจะรายงานที่ R6</p>
+              </article>
+              <article class="rule-showcase-card">
+                <div class="rule-badge">R2</div>
+                <h4>ตรวจ Base ข้ามข้อ</h4>
+                <p>เทียบ Base ของแต่ละชีทกับชีทอ้างอิง และรองรับการใส่ Filter เพื่ออธิบายความต่างจากเงื่อนไขธุรกิจ</p>
+              </article>
+              <article class="rule-showcase-card">
+                <div class="rule-badge">R3</div>
+                <h4>เช็ค Net และ Subgroup</h4>
+                <p>ตรวจลำดับชั้น Grandnet/Net/Subnet ว่าผลรวมลูกไม่ต่ำกว่าแม่ และไม่มีชั้นลูกใดมากกว่าชั้นแม่</p>
+              </article>
+              <article class="rule-showcase-card">
+                <div class="rule-badge">R4</div>
+                <h4>เช็ค Mean</h4>
+                <p>ถ้ามี TB/T2B/T3B/BB/B2B/B3B หรือ Justright ต้องมีแถว Mean เพื่อให้ตารางสมบูรณ์ตามมาตรฐานรายงาน</p>
+              </article>
+              <article class="rule-showcase-card">
+                <div class="rule-badge">R5</div>
+                <h4>เช็ค Frequency TB</h4>
+                <p>ตรวจความสัมพันธ์ระหว่าง TB/BB กับ Scale จริง พร้อมรองรับ hidden code (0 response) และอธิบายความต่างแบบอ่านง่าย</p>
+              </article>
+              <article class="rule-showcase-card">
+                <div class="rule-badge">R6</div>
+                <h4>เช็ค Label Missing</h4>
+                <p>ถ้าแถวใดไม่มี Label แต่มีค่า Frequency ในคอลัมน์ TOTAL จะถือว่าผิดทันที และรายงานที่ R6</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="home-contact fade-in">
+            <div class="home-contact-card">
+              <div class="home-contact-title">ติดต่อผู้พัฒนา Team DP</div>
+              <p class="home-contact-desc">หากต้องการเพิ่มกฎตรวจสอบใหม่ ปรับ logic เฉพาะโปรเจกต์ หรือแจ้งปัญหาการใช้งาน
+                สามารถติดต่อทีมพัฒนาได้โดยตรง</p>
+              <div class="home-contact-chips">
+                <span class="home-contact-chip">💬 Microsoft Teams: Team DP</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="page-check-table" class="page">
+        <div class="page-inner">
+          <div class="page-header">
+            <h1 class="page-title">🔍 ตรวจ Table</h1>
+            <p class="page-desc">ตรวจสอบข้อมูล Crosstab อัตโนมัติ</p>
+          </div>
+
+          <section id="upload-section" class="section">
+            <div class="upload-grid">
+              <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                  <div class="upload-icon">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+                      <defs>
+                        <linearGradient id="grad-folder" x1="0" y1="0" x2="24" y2="24">
+                          <stop offset="0%" stop-color="#fbbf24" />
+                          <stop offset="100%" stop-color="#f59e0b" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M2 7.5V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8.5l-2-2.5H4a2 2 0 0 0-2 2z"
+                        fill="url(#grad-folder)" opacity="0.9" />
+                      <path d="M2 7h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7z" fill="url(#grad-folder)"
+                        opacity="0.55" />
+                    </svg>
+                  </div>
+                  <h2>ลากไฟล์ Crosstab มาวางที่นี่</h2>
+                  <p>หรือ <span class="browse-link">เลือกไฟล์</span></p>
+                  <p class="file-hint">รองรับ .xlsx / .xls (ไฟล์ N% และ %)</p>
+                </div>
+                <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+              </div>
+
+              <div id="rawdata-drop-main" class="drop-zone drop-zone-rawdata">
+                <div class="drop-zone-content">
+                  <div class="upload-icon rawdata-icon">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+                      <defs>
+                        <linearGradient id="grad-folder2" x1="0" y1="0" x2="24" y2="24">
+                          <stop offset="0%" stop-color="#fbbf24" />
+                          <stop offset="100%" stop-color="#f59e0b" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M2 7.5V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8.5l-2-2.5H4a2 2 0 0 0-2 2z"
+                        fill="url(#grad-folder2)" opacity="0.9" />
+                      <path d="M2 7h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7z" fill="url(#grad-folder2)"
+                        opacity="0.55" />
+                    </svg>
+                  </div>
+                  <h2>Rawdata <span class="optional-tag">(ไม่บังคับ)</span></h2>
+                  <p>ลากไฟล์ Rawdata มาวาง หรือ <span class="browse-link">เลือกไฟล์</span></p>
+                  <p class="file-hint">ใช้สำหรับ R2 (ตรวจ Base ข้ามข้อ) โดยต้องมีชื่อชีทว่า "data"</p>
+                  <div id="rawdata-main-status" class="rawdata-main-status hidden">
+                    <span class="rawdata-check">✅</span>
+                    <span id="rawdata-main-name">-</span>
+                    <span id="rawdata-main-meta" class="text-muted">-</span>
+                  </div>
+                </div>
+                <input type="file" id="rawdata-input-main" accept=".xlsx,.xls" hidden>
+              </div>
+            </div>
+
+            <div id="crosstab-status" class="crosstab-status hidden">
+              <div class="info-bar glass-card" style="margin-bottom:0;">
+                <div class="info-left">
+                  <span class="info-icon">✅</span>
+                  <div>
+                    <strong id="crosstab-status-name">-</strong>
+                    <span id="crosstab-status-meta" class="text-muted">-</span>
+                  </div>
+                </div>
+                <span id="crosstab-status-badge" class="badge">-</span>
+              </div>
+            </div>
+
+            <button id="btn-proceed" class="btn btn-primary btn-lg hidden" style="margin-top:16px;">
+              <span>▶️</span> ถัดไป - ตั้งค่าการตรวจสอบ
+            </button>
+          </section>
+
+          <div id="work-area" class="work-area hidden">
+            <div class="glass-card" style="margin-bottom:12px; padding: 0; overflow: hidden;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--border);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-size: 22px;">📊</span>
+                  <div>
+                    <strong id="file-name" style="font-size: 14px;">-</strong>
+                    <span id="file-meta" class="text-muted" style="font-size: 12px; margin-left: 8px;">-</span>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span id="file-type-badge" class="badge">-</span>
+                  <button id="btn-checktable-clear" class="btn btn-clear" title="ล้างไฟล์และเริ่มใหม่" style="font-size: 13px; padding: 7px 12px;">
+                    <span>🗑️</span> เคลียร์ไฟล์
+                  </button>
+                </div>
+              </div>
+
+              <div style="padding: 10px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;">กฎการตรวจสอบ</span>
+                <div id="rule-toggles" class="rule-toggles" style="flex: 1;"></div>
+              </div>
+
+              <div style="padding: 10px 20px; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;">
+                <div style="display: flex; flex-direction: column; gap: 3px;">
+                  <label style="font-size: 10px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">ค่าคลาดเคลื่อน (±)</label>
+                  <input type="number" id="cfg-tolerance" value="1" min="0" max="10" step="0.5" class="input-field"
+                    style="width: 65px; padding: 7px 10px; font-size: 13px;">
+                </div>
+                <div style="width: 1px; align-self: stretch; min-height: 32px; background: var(--border);"></div>
+                <div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 180px;">
+                  <label style="font-size: 10px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">🔍 R2 Filter (เงื่อนไขตรวจ Base ข้ามข้อ)</label>
+                  <div class="autocomplete-wrapper">
+                    <textarea id="cfg-filters" class="input-field filter-textarea" rows="1"
+                      placeholder="Sheet: เงื่อนไข เช่น S6B: S6A!=3" style="min-height: 34px; font-size: 12px; width: 100%;"></textarea>
+                    <div id="autocomplete-dropdown" class="autocomplete-dropdown hidden"></div>
+                  </div>
+                </div>
+                <div style="width: 1px; align-self: stretch; min-height: 32px; background: var(--border);"></div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <button id="btn-save-r7" class="btn btn-ghost btn-sm" title="บันทึกเงื่อนไข R2" style="padding: 6px 10px; font-size: 12px;">
+                    <span>💾</span> บันทึก
+                  </button>
+                  <button id="btn-load-r7" class="btn btn-ghost btn-sm" title="โหลดเงื่อนไข R2" style="padding: 6px 10px; font-size: 12px;">
+                    <span>📂</span> โหลด
+                  </button>
+                  <input type="file" id="r7-settings-input" accept=".xlsx,.xls" hidden>
+                </div>
+                <button id="btn-validate" class="btn btn-primary" style="padding: 8px 24px; font-size: 13px; white-space: nowrap;">
+                  <span>🔍</span> ตรวจสอบ
+                </button>
+              </div>
+            </div>
+
+            <select id="cfg-sheets" class="hidden" multiple></select>
+
+            <section id="results-section" class="section hidden">
+              <div id="summary-cards" class="summary-cards"></div>
+              <div class="export-bar">
+                <button id="btn-load-syntax-results" class="btn btn-syntax-load" title="โหลดไฟล์ Syntax Excel เพื่อเติม R2 Filter">
+                  <span>📂</span> โหลด Syntax
+                </button>
+                <button id="btn-export" class="btn btn-export" title="Export report to Excel">
+                  <span>📅</span> ส่งออกรายงาน
+                </button>
+              </div>
+              <div id="results-container" class="results-container"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-base100" class="page">
+        <div class="page-inner">
+          <div class="page-header">
+            <h1 class="page-title">💯 เช็ค Base 100%</h1>
+            <p class="page-desc">ค้นหาและไฮไลต์คอลัมน์ที่มีค่า Base = 100%</p>
+          </div>
+
+          <section id="base100-upload" class="section">
+            <div class="upload-grid" style="grid-template-columns:1fr;">
+              <div id="base100-drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                  <div class="upload-icon">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+                      <defs>
+                        <linearGradient id="grad-folder-b100" x1="0" y1="0" x2="24" y2="24">
+                          <stop offset="0%" stop-color="#fbbf24" />
+                          <stop offset="100%" stop-color="#f59e0b" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M2 7.5V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8.5l-2-2.5H4a2 2 0 0 0-2 2z"
+                        fill="url(#grad-folder-b100)" opacity="0.9" />
+                      <path d="M2 7h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7z" fill="url(#grad-folder-b100)"
+                        opacity="0.55" />
+                    </svg>
+                  </div>
+                  <h2>ลากไฟล์ Crosstab มาวางที่นี่</h2>
+                  <p>หรือ <span class="browse-link">เลือกไฟล์</span></p>
+                  <p class="file-hint">รองรับ .xlsx / .xls และวิเคราะห์ Base 100% อัตโนมัติ</p>
+                </div>
+                <input type="file" id="base100-file-input" accept=".xlsx,.xls" hidden>
+              </div>
+            </div>
+          </section>
+
+          <section id="base100-results" class="section hidden">
+            <div id="base100-file-info" class="info-bar glass-card" style="margin-bottom:16px;">
+              <div class="info-left">
+                <span class="info-icon">📊</span>
+                <div>
+                  <strong id="base100-file-name">-</strong>
+                  <span id="base100-file-meta" class="text-muted">-</span>
+                </div>
+              </div>
+              <button id="btn-base100-clear" class="btn btn-clear" title="ล้างไฟล์ที่โหลดและเริ่มใหม่">
+                <span>🗑️</span> เคลียร์ไฟล์
+              </button>
+            </div>
+            <div id="base100-container" class="results-container"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="modal-title">ผลการโหลดเงื่อนไข R2</h3>
+          <button id="modal-close" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+          <button id="modal-cancel" class="btn btn-ghost hidden">ยกเลิก</button>
+          <button id="modal-ok" class="btn btn-primary">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p>Validating data...</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

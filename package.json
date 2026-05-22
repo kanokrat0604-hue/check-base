@@ -1,0 +1,21 @@
+{
+  "name": "checkbase-test-suite",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "prepare:fixtures": "node tests/fixtures/generate-fixtures.cjs",
+    "test": "npm run prepare:fixtures && npm run test:unit && npm run test:integration",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/validation-core.test.cjs tests/rules-edge.test.cjs tests/rules-coverage-matrix.test.cjs",
+    "test:integration": "vitest run tests/integration.test.cjs",
+    "test:e2e": "npm run prepare:fixtures && playwright test",
+    "test:e2e:ui": "npm run prepare:fixtures && playwright test --ui",
+    "test:all": "npm run test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "http-server": "^14.1.1",
+    "vitest": "^3.2.0",
+    "xlsx": "^0.18.5"
+  }
+}

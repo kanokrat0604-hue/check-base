@@ -1,0 +1,9 @@
+.vercel
+node_modules
+playwright-report
+test-results
+chrome-tmp
+server.out.log
+server.err.log
+0_Backup
+Antigravity-Super-Skill-Architecture
